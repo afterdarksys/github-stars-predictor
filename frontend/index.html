@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI GitHub Stars Predictor</title>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="background-animation"></div>
+    
+    <div class="container">
+        <header>
+            <h1>GitHub Stars Predictor <span class="badge">AI Powered</span></h1>
+            <p>Predict the viral potential of your next big open-source project.</p>
+        </header>
+
+        <main>
+            <div class="card form-card">
+                <form id="prediction-form">
+                    <div class="input-group">
+                        <label for="repo-name">Repository Name</label>
+                        <input type="text" id="repo-name" placeholder="e.g. awesome-ai-tool" required>
+                    </div>
+                    
+                    <div class="input-group">
+                        <label for="repo-desc">Description</label>
+                        <textarea id="repo-desc" rows="4" placeholder="Describe what your repository does in detail..." required></textarea>
+                    </div>
+                    
+                    <div class="input-group">
+                        <label for="repo-topics">Topics (comma separated)</label>
+                        <input type="text" id="repo-topics" placeholder="e.g. machine-learning, python, web">
+                    </div>
+                    
+                    <div class="checkbox-group">
+                        <input type="checkbox" id="repo-readme" checked>
+                        <label for="repo-readme">Includes comprehensive README</label>
+                    </div>
+                    
+                    <button type="submit" id="submit-btn" class="glow-btn">
+                        <span class="btn-text">Predict Stars</span>
+                        <div class="loader hidden"></div>
+                    </button>
+                </form>
+            </div>
+
+            <div class="card result-card hidden" id="result-container">
+                <h2>Prediction Results</h2>
+                
+                <div class="stars-display">
+                    <span class="stars-icon">⭐</span>
+                    <span id="predicted-stars" class="stars-count">0</span>
+                </div>
+                
+                <div class="metrics-grid">
+                    <div class="metric">
+                        <span class="metric-label">ML Baseline</span>
+                        <span id="baseline-stars" class="metric-value">0</span>
+                    </div>
+                    <div class="metric">
+                        <span class="metric-label">AI Virality Multiplier</span>
+                        <span id="ai-multiplier" class="metric-value">1.0x</span>
+                    </div>
+                </div>
+                
+                <div class="ai-explanation">
+                    <h3>AI Analysis <span id="ai-status" class="ai-status-badge">Active</span></h3>
+                    <p id="explanation-text">Awaiting analysis...</p>
+                </div>
+                
+                <button id="reset-btn" class="outline-btn">Test Another Project</button>
+            </div>
+        </main>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
